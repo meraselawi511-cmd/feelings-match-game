@@ -1,2 +1,2 @@
-export { openai, generateImageBuffer, editImages } from "./client";
+export { batchProcess, batchProcessWithSSE, isRateLimitError, type BatchOptions, } from "./utils";
 //# sourceMappingURL=index.d.ts.map
