@@ -1,0 +1,139 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: parent
+    description: Parent guidance assistant
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /parent/unlock:
+    post:
+      operationId: unlockParent
+      tags: [parent]
+      summary: Answer the parent math challenge
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ParentChallengeInput"
+      responses:
+        "200":
+          description: Parent access granted for this device session
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ParentAccess"
+        "400":
+          description: Invalid challenge answer
+        "403":
+          description: Incorrect answer
+  /parent/chat:
+    post:
+      operationId: sendParentChat
+      tags: [parent]
+      summary: Ask the parent assistant for general SEL guidance
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ParentChatInput"
+      responses:
+        "200":
+          description: Assistant reply and remaining test messages
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ParentChatReply"
+        "400":
+          description: Invalid message
+        "403":
+          description: Parent challenge required
+        "429":
+          description: Five-message testing limit reached
+        "502":
+          description: Assistant temporarily unavailable
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ParentChallengeInput:
+      type: object
+      additionalProperties: false
+      required: [answer]
+      properties:
+        answer:
+          type: string
+          maxLength: 20
+    ParentAccess:
+      type: object
+      required: [unlocked, remaining]
+      properties:
+        unlocked: { type: boolean }
+        remaining: { type: integer }
+    ParentChatTurn:
+      type: object
+      additionalProperties: false
+      required: [role, content]
+      properties:
+        role: { type: string, enum: [user, assistant] }
+        content: { type: string, minLength: 1, maxLength: 1000 }
+    ParentLevelSummary:
+      type: object
+      additionalProperties: false
+      required: [level, completed, stars]
+      properties:
+        level: { type: integer, minimum: 1, maximum: 5 }
+        completed: { type: integer, minimum: 0, maximum: 10 }
+        stars: { type: integer, minimum: 0, maximum: 30 }
+    ParentChatInput:
+      type: object
+      additionalProperties: false
+      required: [message, locale, levels]
+      properties:
+        message: { type: string, minLength: 1, maxLength: 1000 }
+        locale: { type: string, enum: [ar, en] }
+        levels:
+          type: array
+          minItems: 5
+          maxItems: 5
+          items:
+            $ref: "#/components/schemas/ParentLevelSummary"
+        history:
+          type: array
+          maxItems: 8
+          items:
+            $ref: "#/components/schemas/ParentChatTurn"
+    ParentChatReply:
+      type: object
+      required: [reply, remaining]
+      properties:
+        reply: { type: string }
+        remaining: { type: integer }
+
