@@ -1,0 +1,5 @@
+export const tutorials=[
+ {icon:'👆',title:['اختر الإجابة','Choose an answer'],body:['انظر إلى الصورة أو اقرأ القصة، ثم المس البطاقة المناسبة. عند لمس وجه شعور ستسمع اسمه، ويمكنك إعادة سماعه بالزر. كل المحطات مفتوحة، ويمكنك المحاولة مرة أخرى دائمًا.','Look at the picture or read the story, then tap a card. Tap a feeling face to hear its name, and use the replay button to hear it again. Every stage is open, and you can always try again.']},
+ {icon:'🎧',title:['استمع بهدوء','Listen closely'],body:['في مستوى الأصوات، اضغط زر الاستماع ثم اختر الوجه المناسب. يمكنك إعادة الصوت متى أردت.','In the sound level, press listen and choose the matching face. Replay the sound whenever you like.']},
+ {icon:'💡',title:['اطلب تلميحًا','Ask for a hint'],body:['لديك مساعدتان مجانيتان خلال هذه الجلسة كلها. لا توجد عجلة؛ خذ وقتك وفكّر.','You have two free hints for this whole session. There is no rush; take your time.']}
+] as const;
