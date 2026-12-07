@@ -5,74 +5,272 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
-import * as zod from 'zod';
+import {
+  useMutation,
+  useQuery
+} from '@tanstack/react-query';
+import type {
+  MutationFunction,
+  QueryFunction,
+  QueryKey,
+  UseMutationOptions,
+  UseMutationResult,
+  UseQueryOptions,
+  UseQueryResult
+} from '@tanstack/react-query';
 
+import type {
+  HealthStatus,
+  ParentAccess,
+  ParentChallengeInput,
+  ParentChatInput,
+  ParentChatReply
+} from './api.schemas';
+
+import { customFetch } from '../custom-fetch';
+import type { ErrorType , BodyType } from '../custom-fetch';
+
+type AwaitedInput<T> = PromiseLike<T> | T;
+
+      type Awaited<O> = O extends AwaitedInput<infer T> ? T : never;
+
+
+type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
+
+
+
+const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
+  const result = { queryKey } as T & { queryKey: K };
+  for (const key of Object.keys(query)) {
+    // The explicit queryKey always wins, matching the previous
+    // `{ ...query, queryKey }` spread where it was set last.
+    if (key === 'queryKey') continue;
+    Object.defineProperty(result, key, {
+      enumerable: true,
+      configurable: true,
+      get: () => (query as Record<string, unknown>)[key],
+    });
+  }
+  return result;
+};
+
+export const getHealthCheckUrl = () => {
+
+
+
+
+  return `/api/healthz`
+}
 
 /**
  * Returns server health status
  * @summary Health check
  */
-export const HealthCheckResponse = zod.object({
-  "status": zod.string()
-})
+export const healthCheck = async ( options?: Parameters<typeof customFetch>[1]): Promise<HealthStatus> => {
 
+  return customFetch<HealthStatus>(getHealthCheckUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getHealthCheckQueryKey = () => {
+    return [
+    `/api/healthz`
+    ] as const;
+    }
+
+
+export const getHealthCheckQueryOptions = <TData = Awaited<ReturnType<typeof healthCheck>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getHealthCheckQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof healthCheck>>> = ({ signal }) => healthCheck({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type HealthCheckQueryResult = NonNullable<Awaited<ReturnType<typeof healthCheck>>>
+export type HealthCheckQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Health check
+ */
+
+export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getHealthCheckQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getUnlockParentUrl = () => {
+
+
+
+
+  return `/api/parent/unlock`
+}
 
 /**
  * @summary Answer the parent math challenge
  */
-export const unlockParentBodyAnswerMax = 20;
+export const unlockParent = async (parentChallengeInput: ParentChallengeInput, options?: Parameters<typeof customFetch>[1]): Promise<ParentAccess> => {
+
+  return customFetch<ParentAccess>(getUnlockParentUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(parentChallengeInput)
+  }
+);}
 
 
 
-export const UnlockParentBody = zod.object({
-  "answer": zod.string().max(unlockParentBodyAnswerMax)
-})
 
-export const UnlockParentResponse = zod.object({
-  "unlocked": zod.boolean(),
-  "remaining": zod.number().int()
-})
 
+export const getUnlockParentMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof unlockParent>>, TError,{data: BodyType<ParentChallengeInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof unlockParent>>, TError,{data: BodyType<ParentChallengeInput>}, TContext> => {
+
+const mutationKey = ['unlockParent'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof unlockParent>>, {data: BodyType<ParentChallengeInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  unlockParent(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UnlockParentMutationResult = NonNullable<Awaited<ReturnType<typeof unlockParent>>>
+    export type UnlockParentMutationBody = BodyType<ParentChallengeInput>
+    export type UnlockParentMutationError = ErrorType<void>
+
+    /**
+ * @summary Answer the parent math challenge
+ */
+export const useUnlockParent = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof unlockParent>>, TError,{data: BodyType<ParentChallengeInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof unlockParent>>,
+        TError,
+        {data: BodyType<ParentChallengeInput>},
+        TContext
+      > => {
+      return useMutation(getUnlockParentMutationOptions(options));
+    }
+
+export const getSendParentChatUrl = () => {
+
+
+
+
+  return `/api/parent/chat`
+}
 
 /**
  * @summary Ask the parent assistant for general SEL guidance
  */
-export const sendParentChatBodyMessageMax = 1000;
+export const sendParentChat = async (parentChatInput: ParentChatInput, options?: Parameters<typeof customFetch>[1]): Promise<ParentChatReply> => {
 
-export const sendParentChatBodyLevelsItemLevelMax = 5;
-
-export const sendParentChatBodyLevelsItemCompletedMin = 0;
-export const sendParentChatBodyLevelsItemCompletedMax = 10;
-
-export const sendParentChatBodyLevelsItemStarsMin = 0;
-export const sendParentChatBodyLevelsItemStarsMax = 30;
-
-export const sendParentChatBodyLevelsMin = 5;
-export const sendParentChatBodyLevelsMax = 5;
-
-export const sendParentChatBodyHistoryItemContentMax = 1000;
-
-export const sendParentChatBodyHistoryMax = 8;
+  return customFetch<ParentChatReply>(getSendParentChatUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(parentChatInput)
+  }
+);}
 
 
 
-export const SendParentChatBody = zod.object({
-  "message": zod.string().min(1).max(sendParentChatBodyMessageMax),
-  "locale": zod.enum(['ar', 'en']),
-  "levels": zod.array(zod.object({
-  "level": zod.number().int().min(1).max(sendParentChatBodyLevelsItemLevelMax),
-  "completed": zod.number().int().min(sendParentChatBodyLevelsItemCompletedMin).max(sendParentChatBodyLevelsItemCompletedMax),
-  "stars": zod.number().int().min(sendParentChatBodyLevelsItemStarsMin).max(sendParentChatBodyLevelsItemStarsMax)
-})).min(sendParentChatBodyLevelsMin).max(sendParentChatBodyLevelsMax),
-  "history": zod.array(zod.object({
-  "role": zod.enum(['user', 'assistant']),
-  "content": zod.string().min(1).max(sendParentChatBodyHistoryItemContentMax)
-})).max(sendParentChatBodyHistoryMax).optional()
-})
 
-export const SendParentChatResponse = zod.object({
-  "reply": zod.string(),
-  "remaining": zod.number().int()
-})
 
+export const getSendParentChatMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof sendParentChat>>, TError,{data: BodyType<ParentChatInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof sendParentChat>>, TError,{data: BodyType<ParentChatInput>}, TContext> => {
+
+const mutationKey = ['sendParentChat'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof sendParentChat>>, {data: BodyType<ParentChatInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  sendParentChat(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SendParentChatMutationResult = NonNullable<Awaited<ReturnType<typeof sendParentChat>>>
+    export type SendParentChatMutationBody = BodyType<ParentChatInput>
+    export type SendParentChatMutationError = ErrorType<void>
+
+    /**
+ * @summary Ask the parent assistant for general SEL guidance
+ */
+export const useSendParentChat = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof sendParentChat>>, TError,{data: BodyType<ParentChatInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof sendParentChat>>,
+        TError,
+        {data: BodyType<ParentChatInput>},
+        TContext
+      > => {
+      return useMutation(getSendParentChatMutationOptions(options));
+    }
 
