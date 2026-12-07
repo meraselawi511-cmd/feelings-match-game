@@ -1,0 +1,458 @@
+{
+  "ar": {
+    "tutorials": [
+      {
+        "text": "اختر الإجابة. انظر إلى الصورة أو اقرأ القصة، ثم المس البطاقة المناسبة. عند لمس وجه شعور ستسمع اسمه، ويمكنك إعادة سماعه بالزر. كل المحطات مفتوحة، ويمكنك المحاولة مرة أخرى دائمًا.",
+        "file": "ar/tutorial-1.mp3"
+      },
+      {
+        "text": "استمع بهدوء. في مستوى الأصوات، اضغط زر الاستماع ثم اختر الوجه المناسب. يمكنك إعادة الصوت متى أردت.",
+        "file": "ar/tutorial-2.mp3"
+      },
+      {
+        "text": "اطلب تلميحًا. لديك مساعدتان مجانيتان خلال هذه الجلسة كلها. لا توجد عجلة؛ خذ وقتك وفكّر.",
+        "file": "ar/tutorial-3.mp3"
+      }
+    ],
+    "levels": [
+      [
+        {
+          "text": "انظر إلى الوجه. كيف يشعر؟",
+          "file": "ar/level-1-stage-1.mp3"
+        },
+        {
+          "text": "ما الشعور الذي تراه على هذا الوجه؟",
+          "file": "ar/level-1-stage-2.mp3"
+        },
+        {
+          "text": "هل تستطيع تسمية هذا الشعور؟",
+          "file": "ar/level-1-stage-3.mp3"
+        },
+        {
+          "text": "كيف يشعر هذا الوجه الآن؟",
+          "file": "ar/level-1-stage-4.mp3"
+        },
+        {
+          "text": "ما الذي يقوله هذا الوجه؟",
+          "file": "ar/level-1-stage-5.mp3"
+        },
+        {
+          "text": "ما الشعور اللطيف الذي تراه؟",
+          "file": "ar/level-1-stage-6.mp3"
+        },
+        {
+          "text": "ماذا يشعر عندما يحدث شيء فجأة؟",
+          "file": "ar/level-1-stage-7.mp3"
+        },
+        {
+          "text": "ما الذي قد يحتاجه صاحب هذا الوجه؟",
+          "file": "ar/level-1-stage-8.mp3"
+        },
+        {
+          "text": "هذا الوجه يبتسم بعد اللعب مع الأصدقاء. ما شعوره؟",
+          "file": "ar/level-1-stage-9.mp3"
+        },
+        {
+          "text": "انظر إلى الدموع الصغيرة. ماذا يشعر هذا الوجه؟",
+          "file": "ar/level-1-stage-10.mp3"
+        }
+      ],
+      [
+        {
+          "text": "كيف قد يشعر صاحب هذه القصة؟ أعطت سارة صديقتها دورًا على الأرجوحة.",
+          "file": "ar/level-2-stage-1.mp3"
+        },
+        {
+          "text": "كيف قد يشعر صاحب هذه القصة؟ سقط برج المكعبات الذي بناه عمر.",
+          "file": "ar/level-2-stage-2.mp3"
+        },
+        {
+          "text": "كيف قد يشعر صاحب هذه القصة؟ أخذ أحدهم قلم ليلى دون أن يسألها.",
+          "file": "ar/level-2-stage-3.mp3"
+        },
+        {
+          "text": "كيف قد يشعر صاحب هذه القصة؟ سمع سامي صوت رعد قوي في الليل.",
+          "file": "ar/level-2-stage-4.mp3"
+        },
+        {
+          "text": "كيف قد يشعر صاحب هذه القصة؟ انتهى يوم مليء باللعب والتعلم.",
+          "file": "ar/level-2-stage-5.mp3"
+        },
+        {
+          "text": "كيف قد يشعر صاحب هذه القصة؟ دخلت نور صفًا جديدًا لأول مرة.",
+          "file": "ar/level-2-stage-6.mp3"
+        },
+        {
+          "text": "كيف قد يشعر صاحب هذه القصة؟ وجدت آية هدية صغيرة لم تتوقعها.",
+          "file": "ar/level-2-stage-7.mp3"
+        },
+        {
+          "text": "كيف قد يشعر صاحب هذه القصة؟ حان وقت الغداء وبطن رامي يقرقر.",
+          "file": "ar/level-2-stage-8.mp3"
+        },
+        {
+          "text": "كيف قد يشعر صاحب هذه القصة؟ ابتسمت هند عندما سمعت أن صديقتها ستزورها.",
+          "file": "ar/level-2-stage-9.mp3"
+        },
+        {
+          "text": "كيف قد يشعر صاحب هذه القصة؟ وجد يزن صندوقًا ملونًا خلف الباب ولم يكن يتوقعه.",
+          "file": "ar/level-2-stage-10.mp3"
+        }
+      ],
+      [
+        {
+          "text": "استمع إلى النغمة، ثم اختر الوجه الأقرب إليها.",
+          "file": "ar/level-3-stage-1.mp3"
+        },
+        {
+          "text": "استمع إلى النغمة، ثم اختر الوجه الأقرب إليها.",
+          "file": "ar/level-3-stage-1.mp3"
+        },
+        {
+          "text": "استمع إلى النغمة، ثم اختر الوجه الأقرب إليها.",
+          "file": "ar/level-3-stage-1.mp3"
+        },
+        {
+          "text": "استمع إلى النغمة، ثم اختر الوجه الأقرب إليها.",
+          "file": "ar/level-3-stage-1.mp3"
+        },
+        {
+          "text": "استمع إلى النغمة، ثم اختر الوجه الأقرب إليها.",
+          "file": "ar/level-3-stage-1.mp3"
+        },
+        {
+          "text": "استمع إلى النغمة، ثم اختر الوجه الأقرب إليها.",
+          "file": "ar/level-3-stage-1.mp3"
+        },
+        {
+          "text": "استمع إلى النغمة، ثم اختر الوجه الأقرب إليها.",
+          "file": "ar/level-3-stage-1.mp3"
+        },
+        {
+          "text": "استمع إلى النغمة، ثم اختر الوجه الأقرب إليها.",
+          "file": "ar/level-3-stage-1.mp3"
+        },
+        {
+          "text": "استمع إلى النغمة الجديدة التي ترتفع بخفة. أي وجه يناسبها؟",
+          "file": "ar/level-3-stage-9.mp3"
+        },
+        {
+          "text": "استمع إلى النغمة الجديدة البطيئة. أي وجه يناسبها؟",
+          "file": "ar/level-3-stage-10.mp3"
+        }
+      ],
+      [
+        {
+          "text": "أشعر بالغضب لأن لعبتي انكسرت. ماذا أفعل؟",
+          "file": "ar/level-4-stage-1.mp3"
+        },
+        {
+          "text": "صديقي حزين اليوم. كيف أساعده؟",
+          "file": "ar/level-4-stage-2.mp3"
+        },
+        {
+          "text": "أشعر بالخوف من صوت قوي. ماذا أفعل؟",
+          "file": "ar/level-4-stage-3.mp3"
+        },
+        {
+          "text": "أنا تعبان بعد اللعب. ماذا يحتاج جسمي؟",
+          "file": "ar/level-4-stage-4.mp3"
+        },
+        {
+          "text": "أنا جائع قبل النشاط القادم. ماذا أطلب؟",
+          "file": "ar/level-4-stage-5.mp3"
+        },
+        {
+          "text": "أشعر بالخجل مع أطفال جدد. ما الخطوة الصغيرة؟",
+          "file": "ar/level-4-stage-6.mp3"
+        },
+        {
+          "text": "فاجأني شيء وجعل قلبي يدق بسرعة. ماذا أفعل؟",
+          "file": "ar/level-4-stage-7.mp3"
+        },
+        {
+          "text": "أنا سعيد برسمتي. كيف أشارك فرحتي؟",
+          "file": "ar/level-4-stage-8.mp3"
+        },
+        {
+          "text": "ضايقني الانتظار في الطابور. ماذا قد يساعدني؟",
+          "file": "ar/level-4-stage-9.mp3"
+        },
+        {
+          "text": "فرح صديقي بنجاحه. كيف أشاركه الشعور؟",
+          "file": "ar/level-4-stage-10.mp3"
+        }
+      ],
+      [
+        {
+          "text": "اضغط البطاقات بالترتيب الصحيح. انتهت اللعبة وشعرت بالضيق.",
+          "file": "ar/level-5-stage-1.mp3"
+        },
+        {
+          "text": "اضغط البطاقات بالترتيب الصحيح. أخافني صوت الرعد.",
+          "file": "ar/level-5-stage-2.mp3"
+        },
+        {
+          "text": "اضغط البطاقات بالترتيب الصحيح. سقط برج المكعبات وشعرت بالغضب.",
+          "file": "ar/level-5-stage-3.mp3"
+        },
+        {
+          "text": "اضغط البطاقات بالترتيب الصحيح. شعرت بالجوع قبل الغداء.",
+          "file": "ar/level-5-stage-4.mp3"
+        },
+        {
+          "text": "اضغط البطاقات بالترتيب الصحيح. شعرت بالخجل في صف جديد.",
+          "file": "ar/level-5-stage-5.mp3"
+        },
+        {
+          "text": "اضغط البطاقات بالترتيب الصحيح. لم أشعر بالأمان في الظلام.",
+          "file": "ar/level-5-stage-6.mp3"
+        },
+        {
+          "text": "اضغط البطاقات بالترتيب الصحيح. تثاءبت بعد يوم طويل.",
+          "file": "ar/level-5-stage-7.mp3"
+        },
+        {
+          "text": "اضغط البطاقات بالترتيب الصحيح. ظهرت مفاجأة جميلة.",
+          "file": "ar/level-5-stage-8.mp3"
+        },
+        {
+          "text": "اضغط البطاقات بالترتيب الصحيح. ضاعت قبعتي في الحديقة.",
+          "file": "ar/level-5-stage-9.mp3"
+        },
+        {
+          "text": "اضغط البطاقات بالترتيب الصحيح. نجحت في رسم زهرة وشعرت بالفرح.",
+          "file": "ar/level-5-stage-10.mp3"
+        }
+      ]
+    ]
+  },
+  "en": {
+    "tutorials": [
+      {
+        "text": "Choose an answer. Look at the picture or read the story, then tap a card. Tap a feeling face to hear its name, and use the replay button to hear it again. Every stage is open, and you can always try again.",
+        "file": "en/tutorial-1.mp3"
+      },
+      {
+        "text": "Listen closely. In the sound level, press listen and choose the matching face. Replay the sound whenever you like.",
+        "file": "en/tutorial-2.mp3"
+      },
+      {
+        "text": "Ask for a hint. You have two free hints for this whole session. There is no rush; take your time.",
+        "file": "en/tutorial-3.mp3"
+      }
+    ],
+    "levels": [
+      [
+        {
+          "text": "Look at the face. How does it feel?",
+          "file": "en/level-1-stage-1.mp3"
+        },
+        {
+          "text": "What feeling do you see on this face?",
+          "file": "en/level-1-stage-2.mp3"
+        },
+        {
+          "text": "Can you name this feeling?",
+          "file": "en/level-1-stage-3.mp3"
+        },
+        {
+          "text": "How does this face feel right now?",
+          "file": "en/level-1-stage-4.mp3"
+        },
+        {
+          "text": "What is this face telling us?",
+          "file": "en/level-1-stage-5.mp3"
+        },
+        {
+          "text": "What gentle feeling do you see?",
+          "file": "en/level-1-stage-6.mp3"
+        },
+        {
+          "text": "How does someone feel when something happens suddenly?",
+          "file": "en/level-1-stage-7.mp3"
+        },
+        {
+          "text": "What might this person need?",
+          "file": "en/level-1-stage-8.mp3"
+        },
+        {
+          "text": "This face smiles after playing with friends. How does it feel?",
+          "file": "en/level-1-stage-9.mp3"
+        },
+        {
+          "text": "Look at the little tears. How does this face feel?",
+          "file": "en/level-1-stage-10.mp3"
+        }
+      ],
+      [
+        {
+          "text": "How might the person in this story feel? Sara gave her friend a turn on the swing.",
+          "file": "en/level-2-stage-1.mp3"
+        },
+        {
+          "text": "How might the person in this story feel? The block tower Omar built fell down.",
+          "file": "en/level-2-stage-2.mp3"
+        },
+        {
+          "text": "How might the person in this story feel? Someone took Layla’s pencil without asking.",
+          "file": "en/level-2-stage-3.mp3"
+        },
+        {
+          "text": "How might the person in this story feel? Sami heard loud thunder at night.",
+          "file": "en/level-2-stage-4.mp3"
+        },
+        {
+          "text": "How might the person in this story feel? A day full of play and learning has ended.",
+          "file": "en/level-2-stage-5.mp3"
+        },
+        {
+          "text": "How might the person in this story feel? Noor entered a new classroom for the first time.",
+          "file": "en/level-2-stage-6.mp3"
+        },
+        {
+          "text": "How might the person in this story feel? Aya found a small gift she did not expect.",
+          "file": "en/level-2-stage-7.mp3"
+        },
+        {
+          "text": "How might the person in this story feel? It is lunchtime and Rami’s tummy is rumbling.",
+          "file": "en/level-2-stage-8.mp3"
+        },
+        {
+          "text": "How might the person in this story feel? Hind smiled when she heard her friend was coming to visit.",
+          "file": "en/level-2-stage-9.mp3"
+        },
+        {
+          "text": "How might the person in this story feel? Yazan found a colorful box behind the door unexpectedly.",
+          "file": "en/level-2-stage-10.mp3"
+        }
+      ],
+      [
+        {
+          "text": "Listen to the melody, then choose the face that fits best.",
+          "file": "en/level-3-stage-1.mp3"
+        },
+        {
+          "text": "Listen to the melody, then choose the face that fits best.",
+          "file": "en/level-3-stage-1.mp3"
+        },
+        {
+          "text": "Listen to the melody, then choose the face that fits best.",
+          "file": "en/level-3-stage-1.mp3"
+        },
+        {
+          "text": "Listen to the melody, then choose the face that fits best.",
+          "file": "en/level-3-stage-1.mp3"
+        },
+        {
+          "text": "Listen to the melody, then choose the face that fits best.",
+          "file": "en/level-3-stage-1.mp3"
+        },
+        {
+          "text": "Listen to the melody, then choose the face that fits best.",
+          "file": "en/level-3-stage-1.mp3"
+        },
+        {
+          "text": "Listen to the melody, then choose the face that fits best.",
+          "file": "en/level-3-stage-1.mp3"
+        },
+        {
+          "text": "Listen to the melody, then choose the face that fits best.",
+          "file": "en/level-3-stage-1.mp3"
+        },
+        {
+          "text": "Listen to the new melody rising lightly. Which face matches?",
+          "file": "en/level-3-stage-9.mp3"
+        },
+        {
+          "text": "Listen to the new slow melody. Which face matches?",
+          "file": "en/level-3-stage-10.mp3"
+        }
+      ],
+      [
+        {
+          "text": "I feel angry because my toy broke. What can I do?",
+          "file": "en/level-4-stage-1.mp3"
+        },
+        {
+          "text": "My friend feels sad today. How can I help?",
+          "file": "en/level-4-stage-2.mp3"
+        },
+        {
+          "text": "A loud sound scares me. What can I do?",
+          "file": "en/level-4-stage-3.mp3"
+        },
+        {
+          "text": "I am tired after playing. What does my body need?",
+          "file": "en/level-4-stage-4.mp3"
+        },
+        {
+          "text": "I am hungry before the next activity. What can I ask for?",
+          "file": "en/level-4-stage-5.mp3"
+        },
+        {
+          "text": "I feel shy with new children. What is one small step?",
+          "file": "en/level-4-stage-6.mp3"
+        },
+        {
+          "text": "Something surprised me and my heart is beating fast. What can I do?",
+          "file": "en/level-4-stage-7.mp3"
+        },
+        {
+          "text": "I am proud of my drawing. How can I share my joy?",
+          "file": "en/level-4-stage-8.mp3"
+        },
+        {
+          "text": "Waiting in line bothers me. What could help?",
+          "file": "en/level-4-stage-9.mp3"
+        },
+        {
+          "text": "My friend is happy about succeeding. How can I share that feeling?",
+          "file": "en/level-4-stage-10.mp3"
+        }
+      ],
+      [
+        {
+          "text": "Tap the cards in the right order. The game ended and I felt upset.",
+          "file": "en/level-5-stage-1.mp3"
+        },
+        {
+          "text": "Tap the cards in the right order. Thunder scared me.",
+          "file": "en/level-5-stage-2.mp3"
+        },
+        {
+          "text": "Tap the cards in the right order. My block tower fell and I felt angry.",
+          "file": "en/level-5-stage-3.mp3"
+        },
+        {
+          "text": "Tap the cards in the right order. I felt hungry before lunch.",
+          "file": "en/level-5-stage-4.mp3"
+        },
+        {
+          "text": "Tap the cards in the right order. I felt shy in a new class.",
+          "file": "en/level-5-stage-5.mp3"
+        },
+        {
+          "text": "Tap the cards in the right order. I did not feel safe in the dark.",
+          "file": "en/level-5-stage-6.mp3"
+        },
+        {
+          "text": "Tap the cards in the right order. I yawned after a long day.",
+          "file": "en/level-5-stage-7.mp3"
+        },
+        {
+          "text": "Tap the cards in the right order. A lovely surprise appeared.",
+          "file": "en/level-5-stage-8.mp3"
+        },
+        {
+          "text": "Tap the cards in the right order. I lost my hat in the park.",
+          "file": "en/level-5-stage-9.mp3"
+        },
+        {
+          "text": "Tap the cards in the right order. I drew a flower and felt happy.",
+          "file": "en/level-5-stage-10.mp3"
+        }
+      ]
+    ]
+  }
+}
